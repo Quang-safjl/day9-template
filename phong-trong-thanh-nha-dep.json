@@ -1,0 +1,200 @@
+{
+ "kind": "pam.workflow",
+ "version": 1,
+ "exportedAt": "2026-12-30T15:00:00.000Z",
+ "workflow": {
+  "name": "Phòng trống thành nhà đẹp",
+  "description": "Tải một ảnh phòng trống, nhận 3 phong cách nội thất, poster và clip trước/sau. Tường, cửa, diện tích giữ nguyên.",
+  "graph": {
+   "edges": [
+    {
+     "id": "brief->kieu1",
+     "source": "brief",
+     "target": "kieu1"
+    },
+    {
+     "id": "brief->kieu2",
+     "source": "brief",
+     "target": "kieu2"
+    },
+    {
+     "id": "brief->kieu3",
+     "source": "brief",
+     "target": "kieu3"
+    },
+    {
+     "id": "brief->ghep",
+     "source": "brief",
+     "target": "ghep"
+    },
+    {
+     "id": "kieu1->ghep",
+     "source": "kieu1",
+     "target": "ghep"
+    },
+    {
+     "id": "kieu2->ghep",
+     "source": "kieu2",
+     "target": "ghep"
+    },
+    {
+     "id": "kieu3->ghep",
+     "source": "kieu3",
+     "target": "ghep"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "brief",
+     "type": "ask",
+     "label": "Điền brief (8 ô)",
+     "config": {
+      "fields": [
+       {
+        "key": "logo",
+        "question": "1. Tải logo (file PNG nền trong là đẹp nhất)",
+        "required": true,
+        "acceptsFile": {
+         "formats": [
+          "png",
+          "jpg",
+          "webp"
+         ],
+         "multiple": false
+        }
+       },
+       {
+        "key": "mau",
+        "question": "2. Mã màu thương hiệu, ví dụ #3E7D3A. Không biết thì để trống, Dream lấy màu từ logo",
+        "required": false,
+        "allowMultiple": false
+       },
+       {
+        "key": "phong",
+        "question": "3. Tải một ảnh phòng trống, chụp ngang, đủ sáng, thấy rõ sàn và cửa",
+        "required": true,
+        "acceptsFile": {
+         "formats": [
+          "png",
+          "jpg",
+          "webp"
+         ],
+         "multiple": false
+        }
+       },
+       {
+        "key": "dung_cho",
+        "question": "4. Đây là phòng gì, dành cho ai? Ví dụ: Phòng khách căn hộ 2 phòng ngủ, cho gia đình trẻ có con nhỏ",
+        "required": true,
+        "allowMultiple": false
+       },
+       {
+        "key": "phong_cach",
+        "question": "5. Ba phong cách muốn bày, mỗi dòng một phong cách. Ví dụ:\nẤm áp, gỗ sồi sáng và vải lanh kem\nHiện đại, xám và đen, đường nét gọn\nĐông Dương, gỗ tối, mây tre và xanh lá",
+        "required": true,
+        "allowMultiple": false
+       },
+       {
+        "key": "tieu_de",
+        "question": "6. Câu tiêu đề trên hình, nên dưới 10 chữ. Ví dụ: Phòng trống hôm nay, tổ ấm ngày mai",
+        "required": true,
+        "allowMultiple": false
+       },
+       {
+        "key": "thong_tin",
+        "question": "7. Thông tin cần ghi, tối đa 3 dòng, mỗi dòng một ý. Ví dụ:\nCăn 2 phòng ngủ, 68 m²\nBàn giao tháng 3/2027",
+        "required": true,
+        "allowMultiple": false
+       },
+       {
+        "key": "lien_he",
+        "question": "8. Cách liên hệ. Ví dụ: Gọi 1900 0000 để xem nhà",
+        "required": true,
+        "allowMultiple": false
+       }
+      ]
+     },
+     "position": {
+      "x": 80,
+      "y": 120
+     }
+    },
+    {
+     "id": "kieu1",
+     "type": "image",
+     "label": "Bày phong cách 1",
+     "config": {
+      "refs": [
+       {
+        "ref": "@step:brief/phong",
+        "caption": "The real empty room. Preserve its architecture, openings and camera exactly; only add furniture."
+       }
+      ],
+      "count": 1,
+      "model": "vsf-prod/azure/gpt-image-2.5-sunburst",
+      "prompt": "Virtual staging edit of the attached photo of a real empty room. The room itself is evidence and must stay exactly as photographed.\n\nKEEP IDENTICAL: camera position, lens, perspective and crop; every wall, corner, column, beam, ceiling, floor material and tile joints; every door, window and frame with the same size, position and colour; the view and sky outside; air conditioners, lights, sockets, switches, pipes. Do not add, remove, move, widen or hide any of them. Do not make the room look larger, wider or taller. Keep the same daylight direction and time of day; only a gentle clean exposure lift is allowed.\n\nADD ONLY movable furniture and decor standing on the existing floor or hung on empty wall areas, at true real-world scale for this room, with correct perspective and soft contact shadows. Every door leaf, doorway, window and shopfront stays fully visible and reachable: nothing stands in front of them, no curtains drawn over glass or frames, and a clear walking path leads to each door. Do not overcrowd.\n\nUse of the room, in Vietnamese: @step:brief/dung_cho\nStyle list, in Vietnamese, one style per line: @step:brief/phong_cach\nUse ONLY style number 1 from that list and ignore the other lines. Make it unmistakable through materials, colours and furniture shapes, tasteful and lived-in, like a real interior magazine photograph.\n\nPhotorealistic. No people, no text, no letters, no logo, no brand names, no watermark.",
+      "aspectRatio": "3:2"
+     },
+     "position": {
+      "x": 480,
+      "y": 120
+     }
+    },
+    {
+     "id": "kieu2",
+     "type": "image",
+     "label": "Bày phong cách 2",
+     "config": {
+      "refs": [
+       {
+        "ref": "@step:brief/phong",
+        "caption": "The real empty room. Preserve its architecture, openings and camera exactly; only add furniture."
+       }
+      ],
+      "count": 1,
+      "model": "vsf-prod/azure/gpt-image-2.5-sunburst",
+      "prompt": "Virtual staging edit of the attached photo of a real empty room. The room itself is evidence and must stay exactly as photographed.\n\nKEEP IDENTICAL: camera position, lens, perspective and crop; every wall, corner, column, beam, ceiling, floor material and tile joints; every door, window and frame with the same size, position and colour; the view and sky outside; air conditioners, lights, sockets, switches, pipes. Do not add, remove, move, widen or hide any of them. Do not make the room look larger, wider or taller. Keep the same daylight direction and time of day; only a gentle clean exposure lift is allowed.\n\nADD ONLY movable furniture and decor standing on the existing floor or hung on empty wall areas, at true real-world scale for this room, with correct perspective and soft contact shadows. Every door leaf, doorway, window and shopfront stays fully visible and reachable: nothing stands in front of them, no curtains drawn over glass or frames, and a clear walking path leads to each door. Do not overcrowd.\n\nUse of the room, in Vietnamese: @step:brief/dung_cho\nStyle list, in Vietnamese, one style per line: @step:brief/phong_cach\nUse ONLY style number 2 from that list and ignore the other lines. Make it unmistakable through materials, colours and furniture shapes, tasteful and lived-in, like a real interior magazine photograph.\n\nPhotorealistic. No people, no text, no letters, no logo, no brand names, no watermark.",
+      "aspectRatio": "3:2"
+     },
+     "position": {
+      "x": 480,
+      "y": 480
+     }
+    },
+    {
+     "id": "kieu3",
+     "type": "image",
+     "label": "Bày phong cách 3",
+     "config": {
+      "refs": [
+       {
+        "ref": "@step:brief/phong",
+        "caption": "The real empty room. Preserve its architecture, openings and camera exactly; only add furniture."
+       }
+      ],
+      "count": 1,
+      "model": "vsf-prod/azure/gpt-image-2.5-sunburst",
+      "prompt": "Virtual staging edit of the attached photo of a real empty room. The room itself is evidence and must stay exactly as photographed.\n\nKEEP IDENTICAL: camera position, lens, perspective and crop; every wall, corner, column, beam, ceiling, floor material and tile joints; every door, window and frame with the same size, position and colour; the view and sky outside; air conditioners, lights, sockets, switches, pipes. Do not add, remove, move, widen or hide any of them. Do not make the room look larger, wider or taller. Keep the same daylight direction and time of day; only a gentle clean exposure lift is allowed.\n\nADD ONLY movable furniture and decor standing on the existing floor or hung on empty wall areas, at true real-world scale for this room, with correct perspective and soft contact shadows. Every door leaf, doorway, window and shopfront stays fully visible and reachable: nothing stands in front of them, no curtains drawn over glass or frames, and a clear walking path leads to each door. Do not overcrowd.\n\nUse of the room, in Vietnamese: @step:brief/dung_cho\nStyle list, in Vietnamese, one style per line: @step:brief/phong_cach\nUse ONLY style number 3 from that list and ignore the other lines. Make it unmistakable through materials, colours and furniture shapes, tasteful and lived-in, like a real interior magazine photograph.\n\nPhotorealistic. No people, no text, no letters, no logo, no brand names, no watermark.",
+      "aspectRatio": "3:2"
+     },
+     "position": {
+      "x": 480,
+      "y": 840
+     }
+    },
+    {
+     "id": "ghep",
+     "type": "agent",
+     "label": "Soi phòng, dựng poster và clip",
+     "config": {
+      "prompt": "Bạn nhận một ảnh phòng trống thật và 3 ảnh đã bày nội thất bằng AI. Việc của bạn: soi cho chắc căn phòng còn nguyên, rồi dựng hình và clip trước/sau. Chữ, logo và clip dựng trong sandbox bằng chương trình bạn tự viết (vẽ khung hình, ghép bằng ffmpeg), KHÔNG dùng AI để vẽ chữ hay logo.\n\nDỮ LIỆU (chép nguyên văn, không thêm bớt)\n- Logo: @step:brief/logo\n- Mã màu: @step:brief/mau\n- Ảnh phòng trống: @step:brief/phong\n- Ảnh phong cách 1: @step:kieu1\n- Ảnh phong cách 2: @step:kieu2\n- Ảnh phong cách 3: @step:kieu3\n- Tên 3 phong cách, mỗi dòng một: @step:brief/phong_cach\n- Tiêu đề: @step:brief/tieu_de\n- Thông tin: @step:brief/thong_tin\n- Liên hệ: @step:brief/lien_he\n\nA. SOI CĂN PHÒNG (quan trọng nhất)\nĐặt từng ảnh đã bày cạnh ảnh phòng trống và mở xem thật. Soát: số lượng, vị trí, kích thước của tường, góc phòng, cột, cửa đi, cửa sổ, điều hòa, đèn trần, đường gạch sàn; cửa có bị đồ che không; phòng có bị rộng ra không. Lệch nhẹ do thu phóng thì chấp nhận. Nếu mất, thêm, dời hoặc bị che cửa, cửa sổ, tường: tạo lại ảnh đó bằng công cụ tạo ảnh, dùng ảnh phòng trống làm tham chiếu, nói rõ chỗ phải giữ. Mỗi ảnh tạo lại tối đa 1 lần. Vẫn sai thì vẫn dùng nhưng ghi rõ lỗi trong báo cáo, không giấu.\n\nB. MÀU VÀ FONT\nFont Be Vietnam Pro của Google Fonts (ExtraBold, Bold, Medium); máy chưa có thì tải về, không tải được thì báo rõ, không tự thay font khác. Màu gốc là mã màu thương hiệu; không có thì lấy màu nổi nhất trong logo, bỏ trắng, đen, xám. GIẤY: màu gốc pha 94 phần trăm trắng. MỰC: màu gốc pha đen tới khi tương phản với giấy từ 9. NHẤN: màu gốc, pha đen thêm nếu tương phản với giấy dưới 4,5.\n\nC. BA ẢNH ĐÃ BÀY\nMỗi ảnh giữ nguyên khung, chỉ thêm một dòng nhỏ ở góc dưới trái: \"Ảnh minh họa nội thất. Phòng bàn giao trống.\" Medium cỡ bằng 1,8 phần trăm bề rộng ảnh, trắng trên dải tối mờ vừa đủ đọc.\n\nD. POSTER 1080 x 1350\n- Trên: ảnh phong cách 1, rộng hết khổ, cao 720, cắt giữa, không méo.\n- Dưới: nền GIẤY.\n- Ảnh phòng trống nhỏ 360 x 240 ở góc phải, mép trái x 656, mép trên y 610, viền trắng 8; ngay dưới ảnh ghi \"Phòng hiện trạng\" Medium cỡ 26 màu MỰC.\n- Tiêu đề bên trái, lề 64, ExtraBold màu NHẤN, cỡ 60, tối đa 3 dòng trong bề rộng 560, dòng đầu chân chữ y 810, cách dòng 1,18, dài thì giảm cỡ.\n- Các dòng thông tin Medium cỡ 36 màu MỰC, cách dòng 52, bắt đầu dưới tiêu đề 70. Không ghi dấu đầu dòng.\n- Dưới cùng: logo bên trái vừa khung 300 x 110, cạnh dưới y 1286; liên hệ Bold cỡ 34 màu MỰC, căn phải ở lề 64, chân chữ y 1270, xuống 2 dòng nếu dài.\n- Dòng cỡ 20 màu MỰC sát đáy, y 1326: \"Nội thất trong ảnh là minh họa, không bàn giao kèm.\"\n\nE. CLIP TRƯỚC/SAU 1080 x 1350, 30 hình/giây, H.264, không tiếng, khoảng 13 giây\n- Phần ảnh ở trên cao 720, phần dưới nền GIẤY cố định: tiêu đề, một dòng tên cảnh đổi theo thời gian, logo, liên hệ, cùng kiểu với poster (không có ảnh nhỏ).\n- 0 đến 1,8 giây: phòng trống, dòng tên cảnh ghi \"Phòng hiện trạng\".\n- Rồi lần lượt 3 phong cách: một vạch trắng dọc dày 6 quét từ trái sang phải trong 1,4 giây, êm hai đầu, bên trái vạch là ảnh mới, bên phải là ảnh cũ. Bốn ảnh phải khớp khung để tường và cửa đứng yên khi vạch đi qua. Đứng lại 2,1 giây, dòng tên cảnh ghi tên phong cách.\n- Kết: giữ phong cách cuối thêm 1 giây.\n\nF. KIỂM TRA VÀ GIAO\nMở xem poster và vài khung hình của clip: đủ dấu tiếng Việt, không tràn, không đè, logo rõ, ảnh không méo. Sai thì sửa. Sau đó lưu vào thư viện một lần duy nhất: 3 ảnh đã bày, poster (PNG), clip (MP4). Không giao file nháp. Báo ngắn: từng ảnh giữ đúng phòng hay có gì lệch, ảnh nào đã tạo lại."
+     },
+     "position": {
+      "x": 880,
+      "y": 120
+     }
+    }
+   ]
+  }
+ }
+}
